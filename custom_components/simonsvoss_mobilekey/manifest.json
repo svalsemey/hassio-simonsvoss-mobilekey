@@ -1,6 +1,7 @@
 {
   "domain": "simonsvoss_mobilekey",
   "name": "SimonsVoss MobileKey",
+  "categories": ["security_safety.locks_access"],
   "codeowners": ["@svalsemey"],
   "config_flow": true,
   "documentation": "https://github.com/svalsemey/hassio-simonsvoss-mobilekey",
