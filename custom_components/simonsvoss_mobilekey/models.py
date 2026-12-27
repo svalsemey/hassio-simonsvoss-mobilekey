@@ -6,7 +6,7 @@ from datetime import datetime
 from enum import IntEnum
 from functools import cache
 import logging
-from typing import Any, Final, Self
+from typing import Any, Final, Self, override
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -53,6 +53,17 @@ def parse_datetime(value: Any) -> datetime | None:
         return None
 
 
+def payload_outline(payload: Any) -> str:
+    """Describe the structure of a payload without any of its data.
+
+    Payloads carry guest names, e-mail addresses and PIN codes, which must
+    never reach the logs: only property names are given.
+    """
+    if not isinstance(payload, Mapping):
+        return type(payload).__name__
+    return f"{dto_type(payload) or '<untyped>'} with {', '.join(map(str, payload))}"
+
+
 def _printable(value: Any) -> str:
     """Return the value as text stripped of non-printable characters.
 
@@ -90,7 +101,7 @@ def _parse_api_item[ItemT](
             (dto_type(raw) if isinstance(raw, Mapping) else type(raw).__name__)
             or "<untyped>",
         )
-        _LOGGER.debug("Unsupported %s item (%r): %s", kind, err, raw)
+        _LOGGER.debug("Unsupported %s item (%r): %s", kind, err, payload_outline(raw))
         return None
     return item
 
@@ -131,6 +142,7 @@ class MobileKeyEnum(IntEnum):
     """
 
     @classmethod
+    @override
     def _missing_(cls, value: object) -> Self:
         """Map values not documented by the API to UNKNOWN."""
         return cls[_UNKNOWN_MEMBER]
@@ -325,9 +337,7 @@ class MobileKeyLock(_ConnectableModel):
 
         Components are matched on their DTO type, never on their position.
         """
-        components = {
-            dto_type(component): component for component in raw["components"]
-        }
+        components = {dto_type(component): component for component in raw["components"]}
         return cls(
             id=raw["id"],
             name=raw["name"],
@@ -513,7 +523,9 @@ class MobileKeyLockingSystem:
             version=parse_datetime(raw["version"]),
             locks={
                 lock.id: lock
-                for lock in parse_api_items(raw["locks"], MobileKeyLock.from_api, "lock")
+                for lock in parse_api_items(
+                    raw["locks"], MobileKeyLock.from_api, "lock"
+                )
             },
             ident_media={
                 medium.id: medium
@@ -529,7 +541,9 @@ class MobileKeyLockingSystem:
             },
             authorizations=tuple(
                 parse_api_items(
-                    raw["authorizations"], MobileKeyAuthorization.from_api, "authorization"
+                    raw["authorizations"],
+                    MobileKeyAuthorization.from_api,
+                    "authorization",
                 )
             ),
         )

@@ -2,7 +2,7 @@
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, override
 
 from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
@@ -98,10 +98,10 @@ def _authorization_attributes(
 
 
 DESCRIPTIONS_SYSTEM: tuple[MobileKeySystemBinarySensorDescription, ...] = (
-    # Health of the cloud API, updated after every request. Entities
-    # deliberately stay available with their last known state while the
-    # cloud is unstable, so this sensor is the user-facing signal that
-    # the most recent API call failed.
+    # Health of the cloud API, updated after every request. The other
+    # entities only become unavailable after several failed polls in a
+    # row, so this sensor is the immediate signal that the most recent
+    # API call failed.
     MobileKeySystemBinarySensorDescription(
         key="last_api_call_successful",
         translation_key="last_api_call_successful",
@@ -241,11 +241,13 @@ class MobileKeyLockBinarySensor(MobileKeyLockEntity, BinarySensorEntity):
     entity_description: MobileKeyLockBinarySensorDescription
 
     @property
+    @override
     def is_on(self) -> bool | None:
         """Return the state of the binary sensor."""
         return self.entity_description.is_on_fn(self.lock)
 
     @property
+    @override
     def extra_state_attributes(self) -> dict[str, Any] | None:
         """Return additional attributes describing the lock."""
         if (attributes_fn := self.entity_description.attributes_fn) is None:
@@ -259,6 +261,7 @@ class MobileKeySmartBridgeBinarySensor(MobileKeySmartBridgeEntity, BinarySensorE
     entity_description: MobileKeySmartBridgeBinarySensorDescription
 
     @property
+    @override
     def is_on(self) -> bool | None:
         """Return the state of the binary sensor."""
         return self.entity_description.is_on_fn(self.smart_bridge)
@@ -270,6 +273,7 @@ class MobileKeyKey4FriendsBinarySensor(MobileKeyKey4FriendsEntity, BinarySensorE
     entity_description: MobileKeyKey4FriendsBinarySensorDescription
 
     @property
+    @override
     def is_on(self) -> bool | None:
         """Return the state of the binary sensor."""
         return self.entity_description.is_on_fn(self.key4friends)
@@ -281,6 +285,17 @@ class MobileKeySystemBinarySensor(MobileKeySystemEntity, BinarySensorEntity):
     entity_description: MobileKeySystemBinarySensorDescription
 
     @property
+    @override
+    def available(self) -> bool:
+        """Return whether the entity is available.
+
+        The state describes the cloud calls themselves, so it stays
+        meaningful while they fail.
+        """
+        return True
+
+    @property
+    @override
     def is_on(self) -> bool | None:
         """Return the state of the binary sensor."""
         return self.entity_description.is_on_fn(self.coordinator)

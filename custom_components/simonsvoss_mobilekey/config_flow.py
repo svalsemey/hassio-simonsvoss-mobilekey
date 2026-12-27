@@ -4,12 +4,11 @@ from collections.abc import Mapping
 from dataclasses import replace
 from datetime import datetime, timedelta
 import logging
-from typing import Any, Final
+from typing import Any, Final, override
 
-import voluptuous as vol
+import probatio
 
 from homeassistant.config_entries import (
-    ConfigEntry,
     ConfigEntryState,
     ConfigFlow,
     ConfigFlowResult,
@@ -50,7 +49,7 @@ from .const import (
     KEY4FRIENDS_LANGUAGES,
     USER_AGENT_DEFAULT,
 )
-from .coordinator import MobileKeyCoordinator, entry_user_agent
+from .coordinator import MobileKeyConfigEntry, MobileKeyCoordinator, entry_user_agent
 from .models import MobileKeyKey4Friends, MobileKeyKey4FriendsAuthorization
 from .util import as_local_naive, build_key4friends_authorizations
 
@@ -74,17 +73,17 @@ _LANGUAGE_SELECTOR = SelectSelector(
 
 _EMAIL_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.EMAIL))
 
-STEP_USER_DATA_SCHEMA = vol.Schema(
+STEP_USER_DATA_SCHEMA = probatio.Schema(
     {
-        vol.Required(CONF_USERNAME): str,
-        vol.Required(CONF_PASSWORD): str,
+        probatio.Required(CONF_USERNAME): str,
+        probatio.Required(CONF_PASSWORD): str,
     }
 )
 
-STEP_REAUTH_DATA_SCHEMA = vol.Schema({vol.Required(CONF_PASSWORD): str})
+STEP_REAUTH_DATA_SCHEMA = probatio.Schema({probatio.Required(CONF_PASSWORD): str})
 
-OPTIONS_SCHEMA = vol.Schema(
-    {vol.Required(CONF_USER_AGENT, default=USER_AGENT_DEFAULT): TextSelector()}
+OPTIONS_SCHEMA = probatio.Schema(
+    {probatio.Required(CONF_USER_AGENT, default=USER_AGENT_DEFAULT): TextSelector()}
 )
 
 
@@ -108,6 +107,7 @@ def _form_datetime(value: datetime) -> str:
 class MobileKeyOptionsFlow(OptionsFlow):
     """Handle the options flow for MobileKey."""
 
+    config_entry: MobileKeyConfigEntry
     _key_id: int | None = None
     _draft: MobileKeyKey4Friends | None = None
 
@@ -116,7 +116,7 @@ class MobileKeyOptionsFlow(OptionsFlow):
         """Return the coordinator of the config entry being configured."""
         return self.config_entry.runtime_data
 
-    def _key4friends_schema(self, key: MobileKeyKey4Friends | None) -> vol.Schema:
+    def _key4friends_schema(self, key: MobileKeyKey4Friends | None) -> probatio.Schema:
         """Build the form schema creating or editing a Key4Friends key.
 
         Form schemas are serialized to the frontend, so the validity
@@ -136,14 +136,16 @@ class MobileKeyOptionsFlow(OptionsFlow):
                 for authorization in key.authorizations
                 if (lock_id := str(authorization.lock_id)) not in lock_options
             }
-        schema: dict[vol.Marker, Any] = {vol.Required(CONF_NAME): TextSelector()}
+        schema: dict[probatio.Marker, Any] = {
+            probatio.Required(CONF_NAME): TextSelector()
+        }
         if key is None:
-            schema[vol.Required(CONF_EMAIL)] = _EMAIL_SELECTOR
+            schema[probatio.Required(CONF_EMAIL)] = _EMAIL_SELECTOR
         schema |= {
-            vol.Required(CONF_LANGUAGE): _LANGUAGE_SELECTOR,
-            vol.Required(ATTR_VALID_FROM): DateTimeSelector(),
-            vol.Required(ATTR_VALID_TO): DateTimeSelector(),
-            vol.Required(CONF_AUTHORIZED_LOCKS, default=list): SelectSelector(
+            probatio.Required(CONF_LANGUAGE): _LANGUAGE_SELECTOR,
+            probatio.Required(ATTR_VALID_FROM): DateTimeSelector(),
+            probatio.Required(ATTR_VALID_TO): DateTimeSelector(),
+            probatio.Required(CONF_AUTHORIZED_LOCKS, default=list): SelectSelector(
                 SelectSelectorConfig(
                     options=[
                         SelectOptionDict(value=value, label=label)
@@ -154,7 +156,7 @@ class MobileKeyOptionsFlow(OptionsFlow):
                 )
             ),
         }
-        return vol.Schema(schema)
+        return probatio.Schema(schema)
 
     def _key4friends_from_input(
         self, user_input: dict[str, Any], key: MobileKeyKey4Friends | None
@@ -216,8 +218,7 @@ class MobileKeyOptionsFlow(OptionsFlow):
         """
         return (
             authorization.name
-            if (lock := self._coordinator.data.locks.get(authorization.lock_id))
-            is None
+            if (lock := self._coordinator.data.locks.get(authorization.lock_id)) is None
             else lock.name
         )
 
@@ -355,9 +356,9 @@ class MobileKeyOptionsFlow(OptionsFlow):
             return await self.async_step_edit_key_settings()
         return self.async_show_form(
             step_id="edit_key",
-            data_schema=vol.Schema(
+            data_schema=probatio.Schema(
                 {
-                    vol.Required(CONF_KEY): SelectSelector(
+                    probatio.Required(CONF_KEY): SelectSelector(
                         SelectSelectorConfig(
                             options=[
                                 SelectOptionDict(
@@ -455,7 +456,9 @@ class MobileKeyOptionsFlow(OptionsFlow):
         return self.async_show_form(
             step_id="guest_lock_names",
             data_schema=self.add_suggested_values_to_schema(
-                vol.Schema({vol.Optional(field): TextSelector() for field in fields}),
+                probatio.Schema(
+                    {probatio.Optional(field): TextSelector() for field in fields}
+                ),
                 {field: authorization.name for field, authorization in fields.items()},
             ),
             description_placeholders={"name": draft.name},
@@ -472,7 +475,10 @@ class MobileKeyConfigFlow(ConfigFlow, domain=DOMAIN):
 
     @staticmethod
     @callback
-    def async_get_options_flow(config_entry: ConfigEntry) -> MobileKeyOptionsFlow:
+    @override
+    def async_get_options_flow(
+        config_entry: MobileKeyConfigEntry,
+    ) -> MobileKeyOptionsFlow:
         """Create the options flow."""
         return MobileKeyOptionsFlow()
 
@@ -506,6 +512,7 @@ class MobileKeyConfigFlow(ConfigFlow, domain=DOMAIN):
             session.detach()
         return {}, system.name
 
+    @override
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:

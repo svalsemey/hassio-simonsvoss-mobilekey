@@ -2,6 +2,7 @@
 
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
+from typing import override
 
 from homeassistant.components.button import ButtonEntity, ButtonEntityDescription
 from homeassistant.const import EntityCategory
@@ -108,13 +109,13 @@ class MobileKeyLockButton(MobileKeyLockEntity, ButtonEntity):
     _command_in_flight = False
 
     @property
+    @override
     def available(self) -> bool:
         """Return whether a command can currently be sent to the lock.
 
-        Commands go through a dedicated endpoint that may succeed while
-        polling fails, so only an in-flight command of this button, the
-        disappearance of the lock or a lock state making the command
-        pointless makes it unavailable.
+        Besides an unreachable cloud or a lock no longer reported, an
+        in-flight command of this button or a lock state making the
+        command pointless makes it unavailable.
         """
         return (
             not self._command_in_flight
@@ -122,6 +123,7 @@ class MobileKeyLockButton(MobileKeyLockEntity, ButtonEntity):
             and self.entity_description.available_fn(self.lock)
         )
 
+    @override
     async def async_press(self) -> None:
         """Send the command of this button to the lock through the cloud.
 
@@ -154,6 +156,17 @@ class MobileKeySystemButton(MobileKeySystemEntity, ButtonEntity):
 
     entity_description: MobileKeySystemButtonDescription
 
+    @property
+    @override
+    def available(self) -> bool:
+        """Return whether the system action can be executed.
+
+        A refresh is how the user checks that the cloud is back, so the
+        button stays available while polling fails.
+        """
+        return True
+
+    @override
     async def async_press(self) -> None:
         """Execute the system action of this button."""
         await self.entity_description.press_fn(self.coordinator)

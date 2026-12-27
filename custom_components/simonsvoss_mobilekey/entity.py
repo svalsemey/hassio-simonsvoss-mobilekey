@@ -1,6 +1,7 @@
 """Base entity classes for the MobileKey integration."""
 
 from collections.abc import Callable, Iterable, Mapping
+from typing import override
 
 from homeassistant.core import callback
 from homeassistant.helpers.device_registry import DeviceInfo
@@ -107,17 +108,6 @@ class MobileKeyEntity(CoordinatorEntity[MobileKeyCoordinator]):
             identifiers={coordinator.device_identifier(device_slug)}
         )
 
-    @property
-    def available(self) -> bool:
-        """Return whether the entity is available.
-
-        The cloud service occasionally fails single requests, so polling
-        failures never make entities unavailable: they keep reporting the
-        last known state, and the API health binary sensor of the system
-        device reports the failure instead.
-        """
-        return True
-
 
 class MobileKeyLockEntity(MobileKeyEntity):
     """Base class for entities reporting the state of a lock."""
@@ -138,6 +128,7 @@ class MobileKeyLockEntity(MobileKeyEntity):
         return self.coordinator.data.locks[self._lock_id]
 
     @property
+    @override
     def available(self) -> bool:
         """Return whether the lock is still reported by the cloud."""
         return super().available and self._lock_id in self.coordinator.data.locks
@@ -162,6 +153,7 @@ class MobileKeySmartBridgeEntity(MobileKeyEntity):
         return self.coordinator.data.smart_bridges[self._bridge_id]
 
     @property
+    @override
     def available(self) -> bool:
         """Return whether the SmartBridge is still reported by the cloud."""
         return (
@@ -188,6 +180,7 @@ class MobileKeyIdentMediumEntity(MobileKeyEntity):
         return self.coordinator.data.ident_media[self._medium_id]
 
     @property
+    @override
     def available(self) -> bool:
         """Return whether the ident medium is still reported by the cloud."""
         return (
@@ -214,6 +207,7 @@ class MobileKeyKey4FriendsEntity(MobileKeyEntity):
         return self.coordinator.data.key4friends[self._key_id]
 
     @property
+    @override
     def available(self) -> bool:
         """Return whether the key is still reported by the cloud."""
         return super().available and self._key_id in self.coordinator.data.key4friends
