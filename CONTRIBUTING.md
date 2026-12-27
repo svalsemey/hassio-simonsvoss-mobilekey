@@ -30,8 +30,8 @@ integration!
 
 ## Coding standards
 
-- Python 3.13+, fully typed, async end to end.
-- Code must pass `ruff check .` and `ruff format --check .`; both run in CI.
+- Python 3.14+, fully typed, async end to end.
+- Code must pass `ruff check .` and `ruff format --check .`.
 - Follow the Home Assistant [integration quality scale]; the status of every
   rule is tracked in `custom_components/simonsvoss_mobilekey/quality_scale.yml`
   and must be kept up to date by pull requests.
@@ -39,12 +39,19 @@ integration!
   strings go through `strings.json` and the translation files.
 - Never commit credentials, tokens or unredacted diagnostics.
 
+## Shared files
+
+The workflows, `renovate.json` and `pyproject.toml` come from
+[svalsemey/hassio-harness](https://github.com/svalsemey/hassio-harness): change
+what every integration shares there. Local additions to these files survive the
+updates.
+
 ## Pull requests
 
 - Keep pull requests small and focused on a single change.
 - Describe the motivation and the observed and expected behavior.
 - Update `quality_scale.yml`, translations and documentation along with the
   code.
-- CI (hassfest, HACS validation and Ruff) must pass before review.
+- CI (validation, security and requirements workflows) must pass before review.
 
 [integration quality scale]: https://developers.home-assistant.io/docs/core/integration-quality-scale/
