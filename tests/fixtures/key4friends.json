@@ -1,0 +1,52 @@
+{
+  "$type": "SimonsVoss.Soho.Services.UserGate.DTO.ListKey4FriendsResponse, SimonsVoss.Soho.Services.UserGate",
+  "versionInfo": {
+    "version": "2026-06-21T07:45:00.500000"
+  },
+  "keys": [
+    {
+      "$type": "SimonsVoss.Soho.Services.UserGate.DTO.Key4Friends, SimonsVoss.Soho.Services.UserGate",
+      "id": 301,
+      "name": "Weekend guest",
+      "email": "guest@example.com",
+      "language": "en",
+      "state": 1,
+      "expirationSettings": {
+        "$type": "SimonsVoss.Soho.Services.UserGate.DTO.FixedDatesExpirationSettings, SimonsVoss.Soho.Services.UserGate",
+        "validFrom": "2026-06-20T12:00:00",
+        "validTo": "2026-06-23T23:59:59"
+      },
+      "authorizations": [
+        {
+          "lockID": 102,
+          "name": "Garage",
+          "notes": null
+        },
+        {
+          "lockID": 101,
+          "name": "Main entrance",
+          "notes": "Ring twice"
+        }
+      ]
+    },
+    {
+      "$type": "SimonsVoss.Soho.Services.UserGate.DTO.Key4Friends, SimonsVoss.Soho.Services.UserGate",
+      "id": 302,
+      "name": "Former guest",
+      "email": null,
+      "language": "es",
+      "state": 1,
+      "expirationSettings": {
+        "$type": "SimonsVoss.Soho.Services.UserGate.DTO.FixedDatesExpirationSettings, SimonsVoss.Soho.Services.UserGate",
+        "validFrom": "2026-06-01T12:00:00",
+        "validTo": "2026-06-10T23:59:59"
+      },
+      "authorizations": [
+        {
+          "lockID": 999,
+          "name": "Old shed"
+        }
+      ]
+    }
+  ]
+}

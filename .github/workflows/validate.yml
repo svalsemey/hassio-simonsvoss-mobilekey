@@ -23,4 +23,3 @@ jobs:
     uses: svalsemey/hassio-harness/.github/workflows/validate.yml@be7edfbe4b407618bd826d9f64cba0285614e3d6 # v1.0.0
     with:
       domain: simonsvoss_mobilekey
-      run-tests: false
