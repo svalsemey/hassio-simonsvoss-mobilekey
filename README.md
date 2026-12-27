@@ -38,6 +38,24 @@ credentials.
 - At least one SmartBridge, online and linked to your locks
 - An internet connection for Home Assistant — MobileKey is a cloud service
 
+### Supported devices
+
+The integration supports what a MobileKey locking system is made of:
+
+- locks and cylinders, with or without door monitoring, linked to a
+  SmartBridge;
+- SmartBridges;
+- transponders and cards, whose access rights are shown;
+- Key4Friends guest keys.
+
+A lock which is out of reach of every SmartBridge appears in Home Assistant,
+but cannot be opened remotely.
+
+### Unsupported devices
+
+- PIN code keypads (SmartKeypad).
+- SimonsVoss locks managed with another system than MobileKey.
+
 ## Installation
 
 ### With HACS
@@ -60,7 +78,10 @@ credentials.
 
 1. Go to **Settings → Devices & services**.
 2. Select **Add integration** and search for **SimonsVoss MobileKey**.
-3. Sign in with your MobileKey email address and password.
+3. Fill in the form:
+   - **Username** — the email address of your MobileKey account, the one you
+     sign in to MobileKey with.
+   - **Password** — the password of this account.
 
 That's it. Your devices are created automatically, and anything you add,
 rename or remove in MobileKey later is reflected in Home Assistant on its own.
@@ -139,8 +160,13 @@ locks with the UI selectors, then switch the action editor to YAML mode.
 
 ### Refreshing
 
-Home Assistant polls the MobileKey cloud at once a minute and refreshes every
-state in a single request. The **Refresh** button on the system device forces
+Home Assistant polls the MobileKey cloud once a minute and refreshes every
+state at once. An isolated failure is ignored and the last known states are
+kept; on the third failed poll in a row, the entities become unavailable until
+the cloud answers again. The **Last API call successful** sensor reports a
+failure from the first one, and stays available with the **Refresh** button.
+
+The **Refresh** button on the system device forces
 an immediate update, for example right after changing something in the
 MobileKey app, or while waiting for a physical change to be reported (locking,
 unlocking, a door opening or closing). **Use it sparingly** — every press is a
@@ -148,6 +174,51 @@ request to the MobileKey cloud.
 Need a different cadence? Disable polling in the integration's System options
 (⋮ menu on the account entry) and create an automation that calls the
 homeassistant.update_entity action on any MobileKey entity at the pace you want.
+
+## Entities
+
+Each device only has the entities it can feed. Those marked with an asterisk
+are disabled by default: enable them from their settings if you need them.
+
+### Binary sensors
+
+| Entity | Available on | Description |
+| --- | --- | --- |
+| Lock | Locks | Whether the lock is locked, unknown without door monitoring. The `authorized_keys` attribute lists the keys allowed to open it. |
+| Door | Locks with door monitoring | Whether the door is open. |
+| Break-in | Locks with door monitoring | Whether a break-in is reported. |
+| Attention required | Locks with door monitoring | Whether the door monitoring has to be reset. |
+| Battery | Locks | Whether the battery has to be replaced. |
+| Permanent opening | Locks | Whether the lock stays open once opened, until the next activation. |
+| Pending programming task | Locks | Whether changes made in MobileKey still have to be programmed. |
+| Connectivity | Locks, SmartBridges | Whether the device is reachable. |
+| Expired | Guest keys | Whether the validity period is over. |
+| Last API call successful | System | Whether the MobileKey cloud answered the last request. |
+
+### Buttons
+
+| Entity | Available on | Description |
+| --- | --- | --- |
+| Open | Locks | Opens the lock remotely. |
+| Read access list | Locks | Fetches the latest accesses, viewable in the MobileKey app. |
+| Reset DoorMonitoring state | Locks with door monitoring | Clears a reported break-in. |
+| Refresh | System | Updates every state immediately. |
+
+### Sensors
+
+| Entity | Available on | Description |
+| --- | --- | --- |
+| Signal quality | Networked locks, SmartBridges | Quality of the radio signal. |
+| Opening timeout | Locks | How long the lock stays open after an opening. |
+| Door open alert delay | Locks with door monitoring | How long the door may stay open before MobileKey reports it. |
+| Name | Transponders, cards, guest keys | Name given in MobileKey. |
+| Authorized locks | Transponders, cards, guest keys | Number of locks the key opens. The `authorized_locks` attribute lists them. |
+| Email | Guest keys | Email address the invitation was sent to. |
+| Guest language | Guest keys | Language of the invitation. |
+| Valid from, Valid until | Guest keys | Validity period. |
+| Last update | System | When MobileKey last updated its data. |
+| ID * | Locks, transponders, cards, guest keys | Identifier used by MobileKey. |
+| MobileKey ID * | SmartBridges | Identifier used by MobileKey. |
 
 ## Integration options
 
