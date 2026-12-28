@@ -1,0 +1,690 @@
+# serializer version: 1
+# name: test_device_diagnostics[identmedium_201-platforms0]
+  dict({
+    'item': dict({
+      'firmware': '2.1',
+      'has_pending_task': False,
+      'id': 201,
+      'is_transponder': True,
+      'key_state': 1,
+      'long_opening': False,
+      'name': '**REDACTED**',
+      'order_code': 'MK.TEST.TRA',
+      'phi': '**REDACTED-1**',
+      'production_date': '2025-03-01T00:00:00',
+      'state': 1,
+      'valid_from': '2026-01-01T00:00:00',
+      'valid_to': '2026-12-31T23:59:59',
+    }),
+    'raw': dict({
+      '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.Transponder, SimonsVoss.Soho.Services.UserGate',
+      'id': 201,
+      'info': dict({
+        'firmware': '2.1',
+        'orderCode': 'MK.TEST.TRA',
+        'phi': '**REDACTED-1**',
+        'productionDate': '2025-03-01T00:00:00',
+      }),
+      'keyData': dict({
+        'expirationSettings': dict({
+          '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.FixedDatesExpirationSettings, SimonsVoss.Soho.Services.UserGate',
+          'validFrom': '2026-01-01T00:00:00',
+          'validTo': '2026-12-31T23:59:59',
+        }),
+        'longOpening': False,
+        'name': '**REDACTED**',
+        'state': 1,
+      }),
+      'pendingTask': None,
+      'state': 1,
+    }),
+    'type': 'ident_medium',
+  })
+# ---
+# name: test_device_diagnostics[key4friends_301-platforms0]
+  dict({
+    'item': dict({
+      'authorizations': list([
+        dict({
+          'lock_id': 102,
+          'name': '**REDACTED**',
+          'notes': '',
+        }),
+        dict({
+          'lock_id': 101,
+          'name': '**REDACTED**',
+          'notes': '**REDACTED**',
+        }),
+      ]),
+      'email': '**REDACTED**',
+      'id': 301,
+      'language': 'en',
+      'name': '**REDACTED**',
+      'state': 1,
+      'valid_from': '2026-06-20T12:00:00',
+      'valid_to': '2026-06-23T23:59:59',
+    }),
+    'raw': dict({
+      '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.Key4Friends, SimonsVoss.Soho.Services.UserGate',
+      'authorizations': list([
+        dict({
+          'lockID': 102,
+          'name': '**REDACTED**',
+          'notes': None,
+        }),
+        dict({
+          'lockID': 101,
+          'name': '**REDACTED**',
+          'notes': '**REDACTED**',
+        }),
+      ]),
+      'email': '**REDACTED**',
+      'expirationSettings': dict({
+        '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.FixedDatesExpirationSettings, SimonsVoss.Soho.Services.UserGate',
+        'validFrom': '2026-06-20T12:00:00',
+        'validTo': '2026-06-23T23:59:59',
+      }),
+      'id': 301,
+      'language': 'en',
+      'name': '**REDACTED**',
+      'state': 1,
+    }),
+    'type': 'key4friends',
+  })
+# ---
+# name: test_device_diagnostics[lock_101-platforms0]
+  dict({
+    'item': dict({
+      'alarms': list([
+      ]),
+      'core': dict({
+        'battery_critical': False,
+        'firmware': '1.4.12',
+        'flip_flop': False,
+        'order_code': 'MK.TEST.LOCK',
+        'phi': '**REDACTED-1**',
+        'timeout': 5,
+      }),
+      'door': dict({
+        'attention_required': False,
+        'bolt_monitoring_disabled': False,
+        'door_status': 2,
+        'open_too_long_timeout': 2,
+      }),
+      'has_pending_task': False,
+      'id': 101,
+      'name': 'Front door',
+      'network': dict({
+        'chip_id': '**REDACTED-3**',
+        'is_online': True,
+        'parent_chip_id': '**REDACTED-2**',
+        'quality': 3,
+        'state': 2,
+        'wake_up_mode': 1,
+      }),
+      'state': 2,
+    }),
+    'raw': dict({
+      '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.Lock, SimonsVoss.Soho.Services.UserGate',
+      'alarms': list([
+      ]),
+      'components': list([
+        dict({
+          '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.CoreComponent, SimonsVoss.Soho.Services.UserGate',
+          'batteryStatus': 0,
+          'firmware': '1.4.12',
+          'orderCode': 'MK.TEST.LOCK',
+          'phi': '**REDACTED-1**',
+          'settings': dict({
+            'flipFlop': False,
+            'timeout': 5,
+          }),
+        }),
+        dict({
+          '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.DMComponent, SimonsVoss.Soho.Services.UserGate',
+          'doorStatus': 2,
+          'sensorStatus': 0,
+          'settings': dict({
+            'deactivateBoltMonitoring': False,
+            'openTooLongTimeout': 2,
+          }),
+        }),
+        dict({
+          '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.NetworkComponent, SimonsVoss.Soho.Services.UserGate',
+          'parentChipID': '**REDACTED-2**',
+          'quality': 3,
+          'settings': dict({
+            'chipID': '**REDACTED-3**',
+            'isOnline': True,
+            'wakeUpMode': 1,
+          }),
+          'state': 2,
+        }),
+      ]),
+      'id': 101,
+      'name': 'Front door',
+      'pendingTask': None,
+      'state': 2,
+    }),
+    'type': 'lock',
+  })
+# ---
+# name: test_device_diagnostics[smartbridge_11-platforms0]
+  dict({
+    'item': dict({
+      'chip_id': '**REDACTED-2**',
+      'id': 11,
+      'mobile_key_id': '**REDACTED-1**',
+      'name': 'Repeater',
+      'parent_chip_id': '**REDACTED-3**',
+      'quality': 2,
+      'state': 1,
+    }),
+    'raw': dict({
+      '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.SmartBridge, SimonsVoss.Soho.Services.UserGate',
+      'chipID': '**REDACTED-2**',
+      'id': 11,
+      'mobileKeyID': '**REDACTED-1**',
+      'name': 'Repeater',
+      'parentChipID': '**REDACTED-3**',
+      'quality': 2,
+      'state': 1,
+    }),
+    'type': 'smartbridge',
+  })
+# ---
+# name: test_entry_diagnostics[platforms0]
+  dict({
+    'entry': dict({
+      'data': dict({
+        'password': '**REDACTED**',
+        'username': '**REDACTED**',
+      }),
+      'options': dict({
+        'user_agent': 'MobileKey/9',
+      }),
+    }),
+    'last_api_call_successful': True,
+    'last_update_success': True,
+    'raw': dict({
+      'key4friends': dict({
+        '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.ListKey4FriendsResponse, SimonsVoss.Soho.Services.UserGate',
+        'keys': list([
+          dict({
+            '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.Key4Friends, SimonsVoss.Soho.Services.UserGate',
+            'authorizations': list([
+              dict({
+                'lockID': 102,
+                'name': '**REDACTED**',
+                'notes': None,
+              }),
+              dict({
+                'lockID': 101,
+                'name': '**REDACTED**',
+                'notes': '**REDACTED**',
+              }),
+            ]),
+            'email': '**REDACTED**',
+            'expirationSettings': dict({
+              '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.FixedDatesExpirationSettings, SimonsVoss.Soho.Services.UserGate',
+              'validFrom': '2026-06-20T12:00:00',
+              'validTo': '2026-06-23T23:59:59',
+            }),
+            'id': 301,
+            'language': 'en',
+            'name': '**REDACTED**',
+            'state': 1,
+          }),
+          dict({
+            '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.Key4Friends, SimonsVoss.Soho.Services.UserGate',
+            'authorizations': list([
+              dict({
+                'lockID': 999,
+                'name': '**REDACTED**',
+              }),
+            ]),
+            'email': None,
+            'expirationSettings': dict({
+              '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.FixedDatesExpirationSettings, SimonsVoss.Soho.Services.UserGate',
+              'validFrom': '2026-06-01T12:00:00',
+              'validTo': '2026-06-10T23:59:59',
+            }),
+            'id': 302,
+            'language': 'es',
+            'name': '**REDACTED**',
+            'state': 1,
+          }),
+        ]),
+        'versionInfo': dict({
+          'version': '2026-06-21T07:45:00.500000',
+        }),
+      }),
+      'locking_system': dict({
+        '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.LockingSystem, SimonsVoss.Soho.Services.UserGate',
+        'authorizations': list([
+          dict({
+            'eKeyID': 201,
+            'lockID': 101,
+            'readonly': False,
+            'state': 1,
+          }),
+          dict({
+            'eKeyID': 201,
+            'lockID': 102,
+            'readonly': False,
+            'state': 0,
+          }),
+          dict({
+            'eKeyID': 201,
+            'lockID': 103,
+            'readonly': False,
+            'state': 1,
+          }),
+          dict({
+            'eKeyID': 202,
+            'lockID': 101,
+            'readonly': True,
+            'state': 1,
+          }),
+          dict({
+            'eKeyID': 202,
+            'lockID': 999,
+            'readonly': False,
+            'state': 1,
+          }),
+        ]),
+        'identMedia': list([
+          dict({
+            '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.Transponder, SimonsVoss.Soho.Services.UserGate',
+            'id': 201,
+            'info': dict({
+              'firmware': '2.1',
+              'orderCode': 'MK.TEST.TRA',
+              'phi': '**REDACTED-8**',
+              'productionDate': '2025-03-01T00:00:00',
+            }),
+            'keyData': dict({
+              'expirationSettings': dict({
+                '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.FixedDatesExpirationSettings, SimonsVoss.Soho.Services.UserGate',
+                'validFrom': '2026-01-01T00:00:00',
+                'validTo': '2026-12-31T23:59:59',
+              }),
+              'longOpening': False,
+              'name': '**REDACTED**',
+              'state': 1,
+            }),
+            'pendingTask': None,
+            'state': 1,
+          }),
+          dict({
+            '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.Card, SimonsVoss.Soho.Services.UserGate',
+            'id': 202,
+            'info': None,
+            'keyData': dict({
+              'expirationSettings': dict({
+                '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.UnlimitedExpirationSettings, SimonsVoss.Soho.Services.UserGate',
+                'validFrom': '2026-01-01T00:00:00',
+              }),
+              'longOpening': True,
+              'name': '**REDACTED**',
+              'state': 1,
+            }),
+            'pendingTask': dict({
+              'type': 1,
+            }),
+            'state': 1,
+          }),
+        ]),
+        'locks': list([
+          dict({
+            '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.Lock, SimonsVoss.Soho.Services.UserGate',
+            'alarms': list([
+            ]),
+            'components': list([
+              dict({
+                '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.CoreComponent, SimonsVoss.Soho.Services.UserGate',
+                'batteryStatus': 0,
+                'firmware': '1.4.12',
+                'orderCode': 'MK.TEST.LOCK',
+                'phi': '**REDACTED-1**',
+                'settings': dict({
+                  'flipFlop': False,
+                  'timeout': 5,
+                }),
+              }),
+              dict({
+                '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.DMComponent, SimonsVoss.Soho.Services.UserGate',
+                'doorStatus': 2,
+                'sensorStatus': 0,
+                'settings': dict({
+                  'deactivateBoltMonitoring': False,
+                  'openTooLongTimeout': 2,
+                }),
+              }),
+              dict({
+                '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.NetworkComponent, SimonsVoss.Soho.Services.UserGate',
+                'parentChipID': '**REDACTED-2**',
+                'quality': 3,
+                'settings': dict({
+                  'chipID': '**REDACTED-3**',
+                  'isOnline': True,
+                  'wakeUpMode': 1,
+                }),
+                'state': 2,
+              }),
+            ]),
+            'id': 101,
+            'name': 'Front door',
+            'pendingTask': None,
+            'state': 2,
+          }),
+          dict({
+            '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.Lock, SimonsVoss.Soho.Services.UserGate',
+            'alarms': list([
+              4,
+            ]),
+            'components': list([
+              dict({
+                '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.NetworkComponent, SimonsVoss.Soho.Services.UserGate',
+                'parentChipID': '**REDACTED-5**',
+                'quality': 1,
+                'settings': dict({
+                  'chipID': '**REDACTED-6**',
+                  'isOnline': True,
+                  'wakeUpMode': 1,
+                }),
+                'state': 1,
+              }),
+              dict({
+                '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.DMComponent, SimonsVoss.Soho.Services.UserGate',
+                'doorStatus': 1,
+                'sensorStatus': 1,
+                'settings': dict({
+                  'deactivateBoltMonitoring': False,
+                  'openTooLongTimeout': 0,
+                }),
+              }),
+              dict({
+                '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.CoreComponent, SimonsVoss.Soho.Services.UserGate',
+                'batteryStatus': 1,
+                'firmware': '1.4.12',
+                'orderCode': 'MK.TEST\x00.CYL\x07 ',
+                'phi': '**REDACTED-4**',
+                'settings': dict({
+                  'flipFlop': True,
+                  'timeout': 10,
+                }),
+              }),
+            ]),
+            'id': 102,
+            'name': 'Garage',
+            'pendingTask': dict({
+              'type': 3,
+            }),
+            'state': 1,
+          }),
+          dict({
+            '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.Lock, SimonsVoss.Soho.Services.UserGate',
+            'alarms': None,
+            'components': list([
+              dict({
+                '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.CoreComponent, SimonsVoss.Soho.Services.UserGate',
+                'batteryStatus': 0,
+                'firmware': '1.4.12',
+                'orderCode': 'MK.TEST.CYL',
+                'phi': '**REDACTED-7**',
+                'settings': dict({
+                  'flipFlop': False,
+                  'timeout': 5,
+                }),
+              }),
+            ]),
+            'id': 103,
+            'name': 'Cellar',
+            'state': 1,
+          }),
+          dict({
+            '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.PinCodeKeypad, SimonsVoss.Soho.Services.UserGate',
+            'id': 104,
+            'name': 'Gate keypad',
+            'pinCode': '**REDACTED**',
+            'pins': '**REDACTED**',
+            'state': 2,
+          }),
+        ]),
+        'name': 'Test house',
+        'smartBridges': list([
+          dict({
+            '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.SmartBridge, SimonsVoss.Soho.Services.UserGate',
+            'chipID': '**REDACTED-5**',
+            'id': 11,
+            'mobileKeyID': '**REDACTED-9**',
+            'name': 'Repeater',
+            'parentChipID': '**REDACTED-2**',
+            'quality': 2,
+            'state': 1,
+          }),
+          dict({
+            '$type': 'SimonsVoss.Soho.Services.UserGate.DTO.SmartBridge, SimonsVoss.Soho.Services.UserGate',
+            'chipID': '**REDACTED-2**',
+            'id': 10,
+            'mobileKeyID': '**REDACTED-10**',
+            'name': 'Gateway',
+            'parentChipID': None,
+            'quality': 3,
+            'state': 2,
+          }),
+        ]),
+        'version': '2026-06-21T07:30:00.123456',
+      }),
+    }),
+    'system': dict({
+      'authorizations': list([
+        dict({
+          'ekey_id': 201,
+          'granted': True,
+          'lock_id': 101,
+          'readonly': False,
+        }),
+        dict({
+          'ekey_id': 201,
+          'granted': False,
+          'lock_id': 102,
+          'readonly': False,
+        }),
+        dict({
+          'ekey_id': 201,
+          'granted': True,
+          'lock_id': 103,
+          'readonly': False,
+        }),
+        dict({
+          'ekey_id': 202,
+          'granted': True,
+          'lock_id': 101,
+          'readonly': True,
+        }),
+        dict({
+          'ekey_id': 202,
+          'granted': True,
+          'lock_id': 999,
+          'readonly': False,
+        }),
+      ]),
+      'ident_media': dict({
+        '201': dict({
+          'firmware': '2.1',
+          'has_pending_task': False,
+          'id': 201,
+          'is_transponder': True,
+          'key_state': 1,
+          'long_opening': False,
+          'name': '**REDACTED**',
+          'order_code': 'MK.TEST.TRA',
+          'phi': '**REDACTED-8**',
+          'production_date': '2025-03-01T00:00:00',
+          'state': 1,
+          'valid_from': '2026-01-01T00:00:00',
+          'valid_to': '2026-12-31T23:59:59',
+        }),
+        '202': dict({
+          'firmware': None,
+          'has_pending_task': True,
+          'id': 202,
+          'is_transponder': False,
+          'key_state': 1,
+          'long_opening': True,
+          'name': '**REDACTED**',
+          'order_code': None,
+          'phi': None,
+          'production_date': None,
+          'state': 1,
+          'valid_from': None,
+          'valid_to': None,
+        }),
+      }),
+      'key4friends': dict({
+        '301': dict({
+          'authorizations': list([
+            dict({
+              'lock_id': 102,
+              'name': '**REDACTED**',
+              'notes': '',
+            }),
+            dict({
+              'lock_id': 101,
+              'name': '**REDACTED**',
+              'notes': '**REDACTED**',
+            }),
+          ]),
+          'email': '**REDACTED**',
+          'id': 301,
+          'language': 'en',
+          'name': '**REDACTED**',
+          'state': 1,
+          'valid_from': '2026-06-20T12:00:00',
+          'valid_to': '2026-06-23T23:59:59',
+        }),
+        '302': dict({
+          'authorizations': list([
+            dict({
+              'lock_id': 999,
+              'name': '**REDACTED**',
+              'notes': '',
+            }),
+          ]),
+          'email': None,
+          'id': 302,
+          'language': 'es',
+          'name': '**REDACTED**',
+          'state': 1,
+          'valid_from': '2026-06-01T12:00:00',
+          'valid_to': '2026-06-10T23:59:59',
+        }),
+      }),
+      'locks': dict({
+        '101': dict({
+          'alarms': list([
+          ]),
+          'core': dict({
+            'battery_critical': False,
+            'firmware': '1.4.12',
+            'flip_flop': False,
+            'order_code': 'MK.TEST.LOCK',
+            'phi': '**REDACTED-1**',
+            'timeout': 5,
+          }),
+          'door': dict({
+            'attention_required': False,
+            'bolt_monitoring_disabled': False,
+            'door_status': 2,
+            'open_too_long_timeout': 2,
+          }),
+          'has_pending_task': False,
+          'id': 101,
+          'name': 'Front door',
+          'network': dict({
+            'chip_id': '**REDACTED-3**',
+            'is_online': True,
+            'parent_chip_id': '**REDACTED-2**',
+            'quality': 3,
+            'state': 2,
+            'wake_up_mode': 1,
+          }),
+          'state': 2,
+        }),
+        '102': dict({
+          'alarms': list([
+            4,
+          ]),
+          'core': dict({
+            'battery_critical': True,
+            'firmware': '1.4.12',
+            'flip_flop': True,
+            'order_code': 'MK.TEST.CYL',
+            'phi': '**REDACTED-4**',
+            'timeout': 10,
+          }),
+          'door': dict({
+            'attention_required': True,
+            'bolt_monitoring_disabled': False,
+            'door_status': 1,
+            'open_too_long_timeout': 0,
+          }),
+          'has_pending_task': True,
+          'id': 102,
+          'name': 'Garage',
+          'network': dict({
+            'chip_id': '**REDACTED-6**',
+            'is_online': True,
+            'parent_chip_id': '**REDACTED-5**',
+            'quality': 1,
+            'state': 1,
+            'wake_up_mode': 1,
+          }),
+          'state': 1,
+        }),
+        '103': dict({
+          'alarms': list([
+          ]),
+          'core': dict({
+            'battery_critical': False,
+            'firmware': '1.4.12',
+            'flip_flop': False,
+            'order_code': 'MK.TEST.CYL',
+            'phi': '**REDACTED-7**',
+            'timeout': 5,
+          }),
+          'door': None,
+          'has_pending_task': False,
+          'id': 103,
+          'name': 'Cellar',
+          'network': None,
+          'state': 1,
+        }),
+      }),
+      'name': 'Test house',
+      'smart_bridges': dict({
+        '10': dict({
+          'chip_id': '**REDACTED-2**',
+          'id': 10,
+          'mobile_key_id': '**REDACTED-10**',
+          'name': 'Gateway',
+          'parent_chip_id': None,
+          'quality': 3,
+          'state': 2,
+        }),
+        '11': dict({
+          'chip_id': '**REDACTED-5**',
+          'id': 11,
+          'mobile_key_id': '**REDACTED-9**',
+          'name': 'Repeater',
+          'parent_chip_id': '**REDACTED-2**',
+          'quality': 2,
+          'state': 1,
+        }),
+      }),
+      'version': '2026-06-21T07:45:00.500000',
+    }),
+  })
+# ---

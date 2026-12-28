@@ -11,11 +11,11 @@ import time
 from typing import Any, Concatenate, Final
 
 from aiohttp import (
-    BasicAuth,
     ClientError,
     ClientResponse,
     ClientSession,
     ClientTimeout,
+    encode_basic_auth,
     hdrs,
 )
 from yarl import URL
@@ -37,6 +37,7 @@ from .models import (
     dto_type,
     parse_api_items,
     parse_datetime,
+    payload_outline,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -126,18 +127,28 @@ def _reports_api_health[**P, R](
     """
 
     @wraps(method)
-    async def wrapper(
-        self: MobileKeyApiClient, *args: P.args, **kwargs: P.kwargs
-    ) -> R:
+    async def wrapper(self: MobileKeyApiClient, *args: P.args, **kwargs: P.kwargs) -> R:
         try:
             result = await method(self, *args, **kwargs)
-        except (MobileKeyAuthenticationError, MobileKeyConnectionError):
+        except MobileKeyAuthenticationError, MobileKeyConnectionError:
             self._record_api_health(successful=False)
             raise
         self._record_api_health(successful=True)
         return result
 
     return wrapper
+
+
+def _basic_authorization(username: str, password: str) -> str:
+    """Return the Authorization header value of the account credentials.
+
+    Latin-1 is the historical encoding of HTTP Basic credentials; UTF-8
+    takes over for the ones holding characters Latin-1 lacks.
+    """
+    try:
+        return encode_basic_auth(username, password, "latin1")
+    except UnicodeEncodeError:
+        return encode_basic_auth(username, password)
 
 
 def _key4friends_expiration(key: MobileKeyKey4Friends) -> dict[str, str]:
@@ -214,7 +225,7 @@ class MobileKeyApiClient:
         user_agent: str = USER_AGENT_DEFAULT,
     ) -> None:
         """Initialize the client with account credentials and an HTTP session."""
-        self._basic_auth = BasicAuth(username, password)
+        self._authorization = _basic_authorization(username, password)
         self._session = session
         self._headers = {**_HEADERS_COMMON, hdrs.USER_AGENT: user_agent}
         self._auth_lock = asyncio.Lock()
@@ -323,7 +334,9 @@ class MobileKeyApiClient:
                 return
 
             response = await self._async_raw_request(
-                AUTH_METHOD, ENDPOINT_AUTH, auth=self._basic_auth
+                AUTH_METHOD,
+                ENDPOINT_AUTH,
+                headers={hdrs.AUTHORIZATION: self._authorization},
             )
             async with response:
                 if response.status in _AUTH_FAILED_STATUS:
@@ -389,7 +402,9 @@ class MobileKeyApiClient:
         try:
             system = MobileKeyLockingSystem.from_api(payload)
         except (AttributeError, KeyError, TypeError, ValueError) as err:
-            _LOGGER.debug("Malformed locking system payload: %s", payload)
+            _LOGGER.debug(
+                "Malformed locking system payload: %s", payload_outline(payload)
+            )
             raise MobileKeyConnectionError(
                 f"Malformed locking system payload: {err!r}"
             ) from err
@@ -438,7 +453,9 @@ class MobileKeyApiClient:
                 )
             )
         except (KeyError, TypeError) as err:
-            _LOGGER.debug("Malformed Key4Friends list payload: %s", payload)
+            _LOGGER.debug(
+                "Malformed Key4Friends list payload: %s", payload_outline(payload)
+            )
             raise MobileKeyConnectionError(
                 f"Malformed Key4Friends list payload: {err!r}"
             ) from err
@@ -464,7 +481,9 @@ class MobileKeyApiClient:
         try:
             return replace(key, id=payload["key4FriendsID"])
         except (KeyError, TypeError) as err:
-            _LOGGER.debug("Malformed Key4Friends creation payload: %s", payload)
+            _LOGGER.debug(
+                "Malformed Key4Friends creation payload: %s", payload_outline(payload)
+            )
             raise MobileKeyConnectionError(
                 f"Malformed Key4Friends creation payload: {err!r}"
             ) from err
@@ -544,7 +563,10 @@ class MobileKeyApiClient:
             timeout=_TIMEOUT_COMMAND,
         )
         if not _is_response(response_payload, response_type):
-            _LOGGER.debug("Unexpected perform-request response: %s", response_payload)
+            _LOGGER.debug(
+                "Unexpected perform-request response: %s",
+                payload_outline(response_payload),
+            )
             raise MobileKeyConnectionError(
                 f"Unexpected response to {request_type} from the perform-request"
                 " endpoint"

@@ -1,0 +1,301 @@
+# serializer version: 1
+# name: test_devices[platforms0][Cellar]
+  DeviceRegistryEntrySnapshot({
+    'area_id': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'configuration_url': None,
+    'connections': set({
+    }),
+    'disabled_by': None,
+    'entry_type': None,
+    'hw_version': None,
+    'id': <ANY>,
+    'identifiers': set({
+      tuple(
+        'simonsvoss_mobilekey',
+        'user@example.com_lock_103',
+      ),
+    }),
+    'labels': set({
+    }),
+    'manufacturer': 'SimonsVoss',
+    'model': 'MK.TEST.CYL',
+    'model_id': None,
+    'name': 'Cellar',
+    'name_by_user': None,
+    'serial_number': None,
+    'sw_version': '1.4.12',
+    'via_device_id': None,
+  })
+# ---
+# name: test_devices[platforms0][Former guest]
+  DeviceRegistryEntrySnapshot({
+    'area_id': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'configuration_url': None,
+    'connections': set({
+    }),
+    'disabled_by': None,
+    'entry_type': None,
+    'hw_version': None,
+    'id': <ANY>,
+    'identifiers': set({
+      tuple(
+        'simonsvoss_mobilekey',
+        'user@example.com_key4friends_302',
+      ),
+    }),
+    'labels': set({
+    }),
+    'manufacturer': 'SimonsVoss',
+    'model': 'Key4Friends',
+    'model_id': None,
+    'name': 'Former guest',
+    'name_by_user': None,
+    'serial_number': None,
+    'sw_version': None,
+    'via_device_id': None,
+  })
+# ---
+# name: test_devices[platforms0][Front door]
+  DeviceRegistryEntrySnapshot({
+    'area_id': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'configuration_url': None,
+    'connections': set({
+    }),
+    'disabled_by': None,
+    'entry_type': None,
+    'hw_version': None,
+    'id': <ANY>,
+    'identifiers': set({
+      tuple(
+        'simonsvoss_mobilekey',
+        'user@example.com_lock_101',
+      ),
+    }),
+    'labels': set({
+    }),
+    'manufacturer': 'SimonsVoss',
+    'model': 'MK.TEST.LOCK',
+    'model_id': None,
+    'name': 'Front door',
+    'name_by_user': None,
+    'serial_number': 'CHIP-0101',
+    'sw_version': '1.4.12',
+    'via_device_id': <DeviceEntry identifiers=[('simonsvoss_mobilekey', 'user@example.com_smartbridge_10')]>,
+  })
+# ---
+# name: test_devices[platforms0][Garage]
+  DeviceRegistryEntrySnapshot({
+    'area_id': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'configuration_url': None,
+    'connections': set({
+    }),
+    'disabled_by': None,
+    'entry_type': None,
+    'hw_version': None,
+    'id': <ANY>,
+    'identifiers': set({
+      tuple(
+        'simonsvoss_mobilekey',
+        'user@example.com_lock_102',
+      ),
+    }),
+    'labels': set({
+    }),
+    'manufacturer': 'SimonsVoss',
+    'model': 'MK.TEST.CYL',
+    'model_id': None,
+    'name': 'Garage',
+    'name_by_user': None,
+    'serial_number': 'CHIP-0102',
+    'sw_version': '1.4.12',
+    'via_device_id': <DeviceEntry identifiers=[('simonsvoss_mobilekey', 'user@example.com_smartbridge_11')]>,
+  })
+# ---
+# name: test_devices[platforms0][Gateway]
+  DeviceRegistryEntrySnapshot({
+    'area_id': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'configuration_url': None,
+    'connections': set({
+    }),
+    'disabled_by': None,
+    'entry_type': None,
+    'hw_version': None,
+    'id': <ANY>,
+    'identifiers': set({
+      tuple(
+        'simonsvoss_mobilekey',
+        'user@example.com_smartbridge_10',
+      ),
+    }),
+    'labels': set({
+    }),
+    'manufacturer': 'SimonsVoss',
+    'model': 'SmartBridge',
+    'model_id': None,
+    'name': 'Gateway',
+    'name_by_user': None,
+    'serial_number': 'CHIP-0010',
+    'sw_version': None,
+    'via_device_id': <DeviceEntry identifiers=[('simonsvoss_mobilekey', 'user@example.com_system')]>,
+  })
+# ---
+# name: test_devices[platforms0][Jane Holder]
+  DeviceRegistryEntrySnapshot({
+    'area_id': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'configuration_url': None,
+    'connections': set({
+    }),
+    'disabled_by': None,
+    'entry_type': None,
+    'hw_version': None,
+    'id': <ANY>,
+    'identifiers': set({
+      tuple(
+        'simonsvoss_mobilekey',
+        'user@example.com_identmedium_201',
+      ),
+    }),
+    'labels': set({
+    }),
+    'manufacturer': 'SimonsVoss',
+    'model': 'MK.TEST.TRA',
+    'model_id': None,
+    'name': 'Jane Holder',
+    'name_by_user': None,
+    'serial_number': 'PHI-0201',
+    'sw_version': None,
+    'via_device_id': None,
+  })
+# ---
+# name: test_devices[platforms0][John Holder]
+  DeviceRegistryEntrySnapshot({
+    'area_id': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'configuration_url': None,
+    'connections': set({
+    }),
+    'disabled_by': None,
+    'entry_type': None,
+    'hw_version': None,
+    'id': <ANY>,
+    'identifiers': set({
+      tuple(
+        'simonsvoss_mobilekey',
+        'user@example.com_identmedium_202',
+      ),
+    }),
+    'labels': set({
+    }),
+    'manufacturer': 'SimonsVoss',
+    'model': None,
+    'model_id': None,
+    'name': 'John Holder',
+    'name_by_user': None,
+    'serial_number': None,
+    'sw_version': None,
+    'via_device_id': None,
+  })
+# ---
+# name: test_devices[platforms0][Repeater]
+  DeviceRegistryEntrySnapshot({
+    'area_id': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'configuration_url': None,
+    'connections': set({
+    }),
+    'disabled_by': None,
+    'entry_type': None,
+    'hw_version': None,
+    'id': <ANY>,
+    'identifiers': set({
+      tuple(
+        'simonsvoss_mobilekey',
+        'user@example.com_smartbridge_11',
+      ),
+    }),
+    'labels': set({
+    }),
+    'manufacturer': 'SimonsVoss',
+    'model': 'SmartBridge',
+    'model_id': None,
+    'name': 'Repeater',
+    'name_by_user': None,
+    'serial_number': 'CHIP-0011',
+    'sw_version': None,
+    'via_device_id': <DeviceEntry identifiers=[('simonsvoss_mobilekey', 'user@example.com_smartbridge_10')]>,
+  })
+# ---
+# name: test_devices[platforms0][Test house]
+  DeviceRegistryEntrySnapshot({
+    'area_id': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'configuration_url': None,
+    'connections': set({
+    }),
+    'disabled_by': None,
+    'entry_type': <DeviceEntryType.SERVICE: 'service'>,
+    'hw_version': None,
+    'id': <ANY>,
+    'identifiers': set({
+      tuple(
+        'simonsvoss_mobilekey',
+        'user@example.com_system',
+      ),
+    }),
+    'labels': set({
+    }),
+    'manufacturer': 'SimonsVoss',
+    'model': 'MobileKey',
+    'model_id': None,
+    'name': 'Test house',
+    'name_by_user': None,
+    'serial_number': None,
+    'sw_version': None,
+    'via_device_id': None,
+  })
+# ---
+# name: test_devices[platforms0][Weekend guest]
+  DeviceRegistryEntrySnapshot({
+    'area_id': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'configuration_url': None,
+    'connections': set({
+    }),
+    'disabled_by': None,
+    'entry_type': None,
+    'hw_version': None,
+    'id': <ANY>,
+    'identifiers': set({
+      tuple(
+        'simonsvoss_mobilekey',
+        'user@example.com_key4friends_301',
+      ),
+    }),
+    'labels': set({
+    }),
+    'manufacturer': 'SimonsVoss',
+    'model': 'Key4Friends',
+    'model_id': None,
+    'name': 'Weekend guest',
+    'name_by_user': None,
+    'serial_number': None,
+    'sw_version': None,
+    'via_device_id': None,
+  })
+# ---

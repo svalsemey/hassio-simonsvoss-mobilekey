@@ -163,8 +163,5 @@ def async_register_devices(entry: MobileKeyConfigEntry) -> None:
             _register(lock_device_info(coordinator, lock)),
             via_device_id=None if parent is None else bridge_device_ids[parent.id],
         )
-
     for key in system.key4friends.values():
-        registry.async_update_device(
-            _register(key4friends_device_info(coordinator, key))
-        )
+        _register(key4friends_device_info(coordinator, key))

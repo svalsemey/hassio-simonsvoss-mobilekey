@@ -1,0 +1,90 @@
+rules:
+  # Bronze
+  action-setup: done
+  appropriate-polling:
+    status: done
+    comment: The whole installation is fetched every 60 seconds, close to the request rate of the MobileKey mobile application.
+  brands: done
+  common-modules: done
+  config-flow-test-coverage: done
+  config-flow: done
+  dependency-transparency:
+    status: exempt
+    comment: The integration has no dependency; its cloud client is part of its source code.
+  docs-actions: done
+  docs-conditions:
+    status: exempt
+    comment: This integration does not have any conditions.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  docs-triggers:
+    status: exempt
+    comment: This integration does not have any triggers.
+  entity-event-setup:
+    status: exempt
+    comment: Entities subscribe to no events; they are updated by the coordinator.
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup: done
+  unique-config-entry:
+    status: done
+    comment: An entry is unique per MobileKey account.
+
+  # Silver
+  action-exceptions: done
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable:
+    status: done
+    comment: The cloud fails isolated requests, so two failed polls in a row are absorbed and the entities become unavailable on the third one, or at once when the credentials are rejected. The sensor reporting the failures and the button retrying stay available.
+  integration-owner: done
+  log-when-unavailable: done
+  parallel-updates: done
+  reauthentication-flow: done
+  test-coverage: done
+
+  # Gold
+  devices: done
+  diagnostics: done
+  discovery-update-info:
+    status: exempt
+    comment: The integration connects to a cloud account, which cannot be discovered.
+  discovery:
+    status: exempt
+    comment: The integration connects to a cloud account, which cannot be discovered.
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices: done
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices: done
+  entity-category: done
+  entity-device-class: done
+  entity-disabled-by-default:
+    status: done
+    comment: The identifiers given by MobileKey to its items, constants of use to few users, are disabled by default.
+  entity-translations: done
+  exception-translations: done
+  icon-translations: done
+  reconfiguration-flow:
+    status: exempt
+    comment: The only settings are the credentials, whose password is changed by the reauthentication flow; another account needs a new entry.
+  repair-issues:
+    status: exempt
+    comment: The only problem a user can solve, a changed password, starts the reauthentication flow.
+  stale-devices: done
+
+  # Platinum
+  async-dependency:
+    status: exempt
+    comment: The integration has no dependency; its cloud client is asynchronous.
+  inject-websession:
+    status: done
+    comment: The cloud client receives a session created by Home Assistant, dedicated to the entry as it holds the cookies of the account.
+  strict-typing: done

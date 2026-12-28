@@ -1,0 +1,221 @@
+{
+  "$type": "SimonsVoss.Soho.Services.UserGate.DTO.LockingSystem, SimonsVoss.Soho.Services.UserGate",
+  "name": "Test house",
+  "version": "2026-06-21T07:30:00.123456",
+  "locks": [
+    {
+      "$type": "SimonsVoss.Soho.Services.UserGate.DTO.Lock, SimonsVoss.Soho.Services.UserGate",
+      "id": 101,
+      "name": "Front door",
+      "state": 2,
+      "pendingTask": null,
+      "alarms": [],
+      "components": [
+        {
+          "$type": "SimonsVoss.Soho.Services.UserGate.DTO.CoreComponent, SimonsVoss.Soho.Services.UserGate",
+          "phi": "PHI-0101",
+          "firmware": "1.4.12",
+          "orderCode": "MK.TEST.LOCK",
+          "batteryStatus": 0,
+          "settings": {
+            "flipFlop": false,
+            "timeout": 5
+          }
+        },
+        {
+          "$type": "SimonsVoss.Soho.Services.UserGate.DTO.DMComponent, SimonsVoss.Soho.Services.UserGate",
+          "doorStatus": 2,
+          "sensorStatus": 0,
+          "settings": {
+            "openTooLongTimeout": 2,
+            "deactivateBoltMonitoring": false
+          }
+        },
+        {
+          "$type": "SimonsVoss.Soho.Services.UserGate.DTO.NetworkComponent, SimonsVoss.Soho.Services.UserGate",
+          "state": 2,
+          "quality": 3,
+          "parentChipID": "CHIP-0010",
+          "settings": {
+            "isOnline": true,
+            "chipID": "CHIP-0101",
+            "wakeUpMode": 1
+          }
+        }
+      ]
+    },
+    {
+      "$type": "SimonsVoss.Soho.Services.UserGate.DTO.Lock, SimonsVoss.Soho.Services.UserGate",
+      "id": 102,
+      "name": "Garage",
+      "state": 1,
+      "pendingTask": {
+        "type": 3
+      },
+      "alarms": [
+        4
+      ],
+      "components": [
+        {
+          "$type": "SimonsVoss.Soho.Services.UserGate.DTO.NetworkComponent, SimonsVoss.Soho.Services.UserGate",
+          "state": 1,
+          "quality": 1,
+          "parentChipID": "CHIP-0011",
+          "settings": {
+            "isOnline": true,
+            "chipID": "CHIP-0102",
+            "wakeUpMode": 1
+          }
+        },
+        {
+          "$type": "SimonsVoss.Soho.Services.UserGate.DTO.DMComponent, SimonsVoss.Soho.Services.UserGate",
+          "doorStatus": 1,
+          "sensorStatus": 1,
+          "settings": {
+            "openTooLongTimeout": 0,
+            "deactivateBoltMonitoring": false
+          }
+        },
+        {
+          "$type": "SimonsVoss.Soho.Services.UserGate.DTO.CoreComponent, SimonsVoss.Soho.Services.UserGate",
+          "phi": "PHI-0102",
+          "firmware": "1.4.12",
+          "orderCode": "MK.TEST\u0000.CYL\u0007 ",
+          "batteryStatus": 1,
+          "settings": {
+            "flipFlop": true,
+            "timeout": 10
+          }
+        }
+      ]
+    },
+    {
+      "$type": "SimonsVoss.Soho.Services.UserGate.DTO.Lock, SimonsVoss.Soho.Services.UserGate",
+      "id": 103,
+      "name": "Cellar",
+      "state": 1,
+      "alarms": null,
+      "components": [
+        {
+          "$type": "SimonsVoss.Soho.Services.UserGate.DTO.CoreComponent, SimonsVoss.Soho.Services.UserGate",
+          "phi": "PHI-0103",
+          "firmware": "1.4.12",
+          "orderCode": "MK.TEST.CYL",
+          "batteryStatus": 0,
+          "settings": {
+            "flipFlop": false,
+            "timeout": 5
+          }
+        }
+      ]
+    },
+    {
+      "$type": "SimonsVoss.Soho.Services.UserGate.DTO.PinCodeKeypad, SimonsVoss.Soho.Services.UserGate",
+      "id": 104,
+      "name": "Gate keypad",
+      "state": 2,
+      "pins": [
+        {
+          "pinCode": "4711"
+        }
+      ],
+      "pinCode": "4712"
+    }
+  ],
+  "identMedia": [
+    {
+      "$type": "SimonsVoss.Soho.Services.UserGate.DTO.Transponder, SimonsVoss.Soho.Services.UserGate",
+      "id": 201,
+      "state": 1,
+      "pendingTask": null,
+      "info": {
+        "phi": "PHI-0201",
+        "firmware": "2.1",
+        "productionDate": "2025-03-01T00:00:00",
+        "orderCode": "MK.TEST.TRA"
+      },
+      "keyData": {
+        "name": "Jane Holder",
+        "longOpening": false,
+        "state": 1,
+        "expirationSettings": {
+          "$type": "SimonsVoss.Soho.Services.UserGate.DTO.FixedDatesExpirationSettings, SimonsVoss.Soho.Services.UserGate",
+          "validFrom": "2026-01-01T00:00:00",
+          "validTo": "2026-12-31T23:59:59"
+        }
+      }
+    },
+    {
+      "$type": "SimonsVoss.Soho.Services.UserGate.DTO.Card, SimonsVoss.Soho.Services.UserGate",
+      "id": 202,
+      "state": 1,
+      "pendingTask": {
+        "type": 1
+      },
+      "info": null,
+      "keyData": {
+        "name": "John Holder",
+        "longOpening": true,
+        "state": 1,
+        "expirationSettings": {
+          "$type": "SimonsVoss.Soho.Services.UserGate.DTO.UnlimitedExpirationSettings, SimonsVoss.Soho.Services.UserGate",
+          "validFrom": "2026-01-01T00:00:00"
+        }
+      }
+    }
+  ],
+  "smartBridges": [
+    {
+      "$type": "SimonsVoss.Soho.Services.UserGate.DTO.SmartBridge, SimonsVoss.Soho.Services.UserGate",
+      "id": 11,
+      "name": "Repeater",
+      "mobileKeyID": "MKID-0011",
+      "chipID": "CHIP-0011",
+      "state": 1,
+      "quality": 2,
+      "parentChipID": "CHIP-0010"
+    },
+    {
+      "$type": "SimonsVoss.Soho.Services.UserGate.DTO.SmartBridge, SimonsVoss.Soho.Services.UserGate",
+      "id": 10,
+      "name": "Gateway",
+      "mobileKeyID": "MKID-0010",
+      "chipID": "CHIP-0010",
+      "state": 2,
+      "quality": 3,
+      "parentChipID": null
+    }
+  ],
+  "authorizations": [
+    {
+      "lockID": 101,
+      "eKeyID": 201,
+      "state": 1,
+      "readonly": false
+    },
+    {
+      "lockID": 102,
+      "eKeyID": 201,
+      "state": 0,
+      "readonly": false
+    },
+    {
+      "lockID": 103,
+      "eKeyID": 201,
+      "state": 1,
+      "readonly": false
+    },
+    {
+      "lockID": 101,
+      "eKeyID": 202,
+      "state": 1,
+      "readonly": true
+    },
+    {
+      "lockID": 999,
+      "eKeyID": 202,
+      "state": 1,
+      "readonly": false
+    }
+  ]
+}

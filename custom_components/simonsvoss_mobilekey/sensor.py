@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Any, Final
+from typing import Any, Final, override
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -162,6 +162,7 @@ DESCRIPTIONS_LOCK: tuple[MobileKeyLockSensorDescription, ...] = (
         key="id",
         translation_key="lock_id",
         entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
         value_fn=lambda lock: lock.id,
     ),
     MobileKeyLockSensorDescription(
@@ -200,6 +201,7 @@ DESCRIPTIONS_SMARTBRIDGE: tuple[MobileKeySmartBridgeSensorDescription, ...] = (
         key="mobile_key_id",
         translation_key="mobile_key_id",
         entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
         value_fn=lambda bridge: bridge.mobile_key_id,
     ),
 )
@@ -209,6 +211,7 @@ DESCRIPTIONS_IDENT_MEDIUM: tuple[MobileKeyIdentMediumSensorDescription, ...] = (
         key="id",
         translation_key="ident_medium_id",
         entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
         value_fn=lambda medium, _: medium.id,
     ),
     MobileKeyIdentMediumSensorDescription(
@@ -230,6 +233,7 @@ DESCRIPTIONS_KEY4FRIENDS: tuple[MobileKeyKey4FriendsSensorDescription, ...] = (
         key="id",
         translation_key="key4friends_id",
         entity_category=EntityCategory.DIAGNOSTIC,
+        entity_registry_enabled_default=False,
         value_fn=lambda key: key.id,
     ),
     MobileKeyKey4FriendsSensorDescription(
@@ -343,6 +347,7 @@ class MobileKeyLockSensor(MobileKeyLockEntity, SensorEntity):
     entity_description: MobileKeyLockSensorDescription
 
     @property
+    @override
     def native_value(self) -> StateType:
         """Return the state of the sensor."""
         return self.entity_description.value_fn(self.lock)
@@ -354,6 +359,7 @@ class MobileKeySmartBridgeSensor(MobileKeySmartBridgeEntity, SensorEntity):
     entity_description: MobileKeySmartBridgeSensorDescription
 
     @property
+    @override
     def native_value(self) -> StateType:
         """Return the state of the sensor."""
         return self.entity_description.value_fn(self.smart_bridge)
@@ -365,6 +371,7 @@ class MobileKeyIdentMediumSensor(MobileKeyIdentMediumEntity, SensorEntity):
     entity_description: MobileKeyIdentMediumSensorDescription
 
     @property
+    @override
     def native_value(self) -> StateType:
         """Return the state of the sensor."""
         return self.entity_description.value_fn(
@@ -372,6 +379,7 @@ class MobileKeyIdentMediumSensor(MobileKeyIdentMediumEntity, SensorEntity):
         )
 
     @property
+    @override
     def extra_state_attributes(self) -> dict[str, Any] | None:
         """Return additional attributes describing the ident medium."""
         if (attributes_fn := self.entity_description.attributes_fn) is None:
@@ -385,11 +393,13 @@ class MobileKeyKey4FriendsSensor(MobileKeyKey4FriendsEntity, SensorEntity):
     entity_description: MobileKeyKey4FriendsSensorDescription
 
     @property
+    @override
     def native_value(self) -> StateType | datetime:
         """Return the state of the sensor."""
         return self.entity_description.value_fn(self.key4friends)
 
     @property
+    @override
     def extra_state_attributes(self) -> dict[str, Any] | None:
         """Return additional attributes describing the key."""
         if (attributes_fn := self.entity_description.attributes_fn) is None:
@@ -403,6 +413,7 @@ class MobileKeySystemSensor(MobileKeySystemEntity, SensorEntity):
     entity_description: MobileKeySystemSensorDescription
 
     @property
+    @override
     def native_value(self) -> datetime | None:
         """Return the state of the sensor."""
         return self.entity_description.value_fn(self.coordinator.data)

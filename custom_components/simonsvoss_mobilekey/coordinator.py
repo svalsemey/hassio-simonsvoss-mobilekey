@@ -3,7 +3,7 @@
 from dataclasses import replace
 from datetime import timedelta
 import logging
-from typing import Final
+from typing import Final, override
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_USERNAME
@@ -28,6 +28,11 @@ _LOGGER = logging.getLogger(__name__)
 # polling on the config entry and trigger refreshes through the
 # homeassistant.update_entity action.
 _UPDATE_INTERVAL: Final = timedelta(seconds=60)
+
+# Number of consecutive failed polls absorbed after a successful one. The
+# cloud occasionally fails single requests: the last known state is kept
+# meanwhile, and the entities become unavailable on the next failure.
+_TOLERATED_FAILURES: Final = 2
 
 # Device slug templates, shared by device identifiers and entity unique IDs.
 SLUG_LOCK: Final = "lock_{}"
@@ -83,7 +88,8 @@ def device_removed_signal(entry: MobileKeyConfigEntry) -> str:
 
 def entry_user_agent(entry: MobileKeyConfigEntry) -> str:
     """Return the cloud User-Agent header configured for the entry."""
-    return entry.options.get(CONF_USER_AGENT, USER_AGENT_DEFAULT)
+    user_agent: str = entry.options.get(CONF_USER_AGENT, USER_AGENT_DEFAULT)
+    return user_agent
 
 
 class MobileKeyCoordinator(DataUpdateCoordinator[MobileKeyLockingSystem]):
@@ -106,6 +112,9 @@ class MobileKeyCoordinator(DataUpdateCoordinator[MobileKeyLockingSystem]):
             update_interval=_UPDATE_INTERVAL,
         )
         self.client = client
+        # Failures still tolerated: none until a first poll succeeds, so
+        # an unreachable cloud fails the setup right away.
+        self._tolerated_failures = 0
         # The health listener lets the API health binary sensor react to
         # failed commands immediately instead of waiting for the next poll.
         client.set_health_listener(self.async_update_listeners)
@@ -179,6 +188,7 @@ class MobileKeyCoordinator(DataUpdateCoordinator[MobileKeyLockingSystem]):
             ) from err
         self.async_drop_key4friends(key.id)
 
+    @override
     async def _async_update_data(self) -> MobileKeyLockingSystem:
         """Fetch the current locking system state from the cloud.
 
@@ -186,6 +196,8 @@ class MobileKeyCoordinator(DataUpdateCoordinator[MobileKeyLockingSystem]):
         version the request echoes and whose locks the returned
         authorizations reference. The reported data version is the most
         recent one seen across both calls.
+        Isolated communication failures keep the current state; rejected
+        credentials never do, as only the user can solve them.
         """
         try:
             system = await self.client.async_get_locking_system()
@@ -199,11 +211,16 @@ class MobileKeyCoordinator(DataUpdateCoordinator[MobileKeyLockingSystem]):
                 },
             ) from err
         except MobileKeyConnectionError as err:
+            if self._tolerated_failures > 0:
+                self._tolerated_failures -= 1
+                _LOGGER.debug("Keeping the last known state: %s", err)
+                return self.data
             raise UpdateFailed(
                 translation_domain=DOMAIN,
                 translation_key="cannot_connect",
                 translation_placeholders={"error": str(err)},
             ) from err
+        self._tolerated_failures = _TOLERATED_FAILURES
         system = replace(
             system,
             key4friends={key.id: key for key in keys},

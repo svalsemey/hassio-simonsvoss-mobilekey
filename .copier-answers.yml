@@ -1,9 +1,10 @@
 # Written by Copier, never edited by hand.
 _commit: v1.0.0
 _src_path: https://github.com/svalsemey/hassio-harness.git
+coverage: 95
 domain: simonsvoss_mobilekey
 import_module: coordinator
 name: SimonsVoss MobileKey
 repository: svalsemey/hassio-simonsvoss-mobilekey
-run_tests: false
+run_tests: true
 skeleton: false

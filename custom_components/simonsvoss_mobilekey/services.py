@@ -4,7 +4,7 @@ from dataclasses import replace
 from datetime import datetime
 from typing import Any
 
-import voluptuous as vol
+import probatio
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import ATTR_DEVICE_ID, CONF_EMAIL, CONF_LANGUAGE, CONF_NAME
@@ -50,40 +50,46 @@ from .util import (
 )
 
 # String fields that must keep printable content once stripped.
-_NON_EMPTY_STRING = vol.All(cv.string, str.strip, vol.Length(min=1))
+_NON_EMPTY_STRING = probatio.All(cv.string, str.strip, probatio.Length(min=1))
 
-_ENTRY_SCHEMA = vol.Schema({vol.Required(ATTR_CONFIG_ENTRY_ID): cv.string})
+_ENTRY_SCHEMA = probatio.Schema({probatio.Required(ATTR_CONFIG_ENTRY_ID): cv.string})
 
-_DEVICE_SCHEMA = vol.Schema({vol.Required(ATTR_DEVICE_ID): cv.string})
+_DEVICE_SCHEMA = probatio.Schema({probatio.Required(ATTR_DEVICE_ID): cv.string})
 
-_CREATE_SCHEMA = vol.Schema(
+_CREATE_SCHEMA = probatio.Schema(
     {
-        vol.Required(ATTR_CONFIG_ENTRY_ID): cv.string,
-        vol.Required(CONF_NAME): _NON_EMPTY_STRING,
-        vol.Required(CONF_EMAIL): _NON_EMPTY_STRING,
-        vol.Required(CONF_LANGUAGE): vol.In(KEY4FRIENDS_LANGUAGES),
-        vol.Required(ATTR_VALID_FROM): cv.datetime,
-        vol.Required(ATTR_VALID_TO): cv.datetime,
-        vol.Optional(ATTR_LOCKS, default=list): vol.All(cv.ensure_list, [cv.string]),
-        vol.Optional(ATTR_LOCK_NAMES, default=dict): {cv.string: _NON_EMPTY_STRING},
+        probatio.Required(ATTR_CONFIG_ENTRY_ID): cv.string,
+        probatio.Required(CONF_NAME): _NON_EMPTY_STRING,
+        probatio.Required(CONF_EMAIL): _NON_EMPTY_STRING,
+        probatio.Required(CONF_LANGUAGE): probatio.In(KEY4FRIENDS_LANGUAGES),
+        probatio.Required(ATTR_VALID_FROM): cv.datetime,
+        probatio.Required(ATTR_VALID_TO): cv.datetime,
+        probatio.Optional(ATTR_LOCKS, default=list): probatio.All(
+            probatio.EnsureList(), [cv.string]
+        ),
+        probatio.Optional(ATTR_LOCK_NAMES, default=dict): {
+            cv.string: _NON_EMPTY_STRING
+        },
     }
 )
 
 # Omitted optional fields leave the corresponding key property unchanged.
-_UPDATE_SCHEMA = vol.Schema(
+_UPDATE_SCHEMA = probatio.Schema(
     {
-        vol.Required(ATTR_DEVICE_ID): cv.string,
-        vol.Optional(CONF_NAME): _NON_EMPTY_STRING,
-        vol.Optional(CONF_LANGUAGE): vol.In(KEY4FRIENDS_LANGUAGES),
-        vol.Optional(ATTR_VALID_FROM): cv.datetime,
-        vol.Optional(ATTR_VALID_TO): cv.datetime,
-        vol.Optional(ATTR_LOCKS): vol.All(cv.ensure_list, [cv.string]),
-        vol.Optional(ATTR_LOCK_NAMES, default=dict): {cv.string: _NON_EMPTY_STRING},
+        probatio.Required(ATTR_DEVICE_ID): cv.string,
+        probatio.Optional(CONF_NAME): _NON_EMPTY_STRING,
+        probatio.Optional(CONF_LANGUAGE): probatio.In(KEY4FRIENDS_LANGUAGES),
+        probatio.Optional(ATTR_VALID_FROM): cv.datetime,
+        probatio.Optional(ATTR_VALID_TO): cv.datetime,
+        probatio.Optional(ATTR_LOCKS): probatio.All(probatio.EnsureList(), [cv.string]),
+        probatio.Optional(ATTR_LOCK_NAMES, default=dict): {
+            cv.string: _NON_EMPTY_STRING
+        },
     }
 )
 
 
-def _device_label(device: dr.DeviceEntry) -> str:
+def _device_label(device: dr.AnyDeviceEntry) -> str:
     """Return the user-facing name of a registry device."""
     return device.name_by_user or device.name or device.id
 
@@ -108,7 +114,7 @@ def _get_entry(hass: HomeAssistant, entry_id: str) -> MobileKeyConfigEntry:
     return entry
 
 
-def _get_device(hass: HomeAssistant, device_id: str) -> dr.DeviceEntry:
+def _get_device(hass: HomeAssistant, device_id: str) -> dr.AnyDeviceEntry:
     """Return the registry device with the given ID."""
     if (device := dr.async_get(hass).async_get(device_id)) is None:
         raise ServiceValidationError(
@@ -121,7 +127,7 @@ def _get_device(hass: HomeAssistant, device_id: str) -> dr.DeviceEntry:
 
 def _key_context(
     call: ServiceCall,
-) -> tuple[MobileKeyConfigEntry, dr.DeviceEntry, MobileKeyKey4Friends]:
+) -> tuple[MobileKeyConfigEntry, dr.AnyDeviceEntry, MobileKeyKey4Friends]:
     """Resolve the entry, device and key targeted by a device-bound call.
 
     The registry lookup is scoped to this integration, so devices of
@@ -145,9 +151,10 @@ def _key_context(
             translation_placeholders={"title": entry.title},
         )
     key_id = device_item_id(entry, SLUG_KEY4FRIENDS, device.identifiers)
-    if key_id is None or (
-        key := entry.runtime_data.data.key4friends.get(key_id)
-    ) is None:
+    if (
+        key_id is None
+        or (key := entry.runtime_data.data.key4friends.get(key_id)) is None
+    ):
         raise ServiceValidationError(
             translation_domain=DOMAIN,
             translation_key="key4friends_not_found",
@@ -156,7 +163,7 @@ def _key_context(
     return entry, device, key
 
 
-def _lock_id(entry: MobileKeyConfigEntry, device: dr.DeviceEntry) -> int:
+def _lock_id(entry: MobileKeyConfigEntry, device: dr.AnyDeviceEntry) -> int:
     """Return the cloud ID of a lock device belonging to the entry.
 
     Matching the device identifiers against the entry-specific prefix
@@ -329,9 +336,7 @@ async def _async_update_key4friends(call: ServiceCall) -> ServiceResponse:
     existing = {
         authorization.lock_id: authorization for authorization in key.authorizations
     }
-    lock_ids = (
-        _lock_ids(call, entry) if ATTR_LOCKS in call.data else list(existing)
-    )
+    lock_ids = _lock_ids(call, entry) if ATTR_LOCKS in call.data else list(existing)
     updated = replace(
         key,
         name=call.data.get(CONF_NAME, key.name),

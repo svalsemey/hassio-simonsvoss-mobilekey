@@ -46,10 +46,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 
 async def async_migrate_entry(hass: HomeAssistant, entry: MobileKeyConfigEntry) -> bool:
-    """Migrate a config entry to the current schema version."""
-    if entry.version > 1:
-        # Downgrading from a future major schema is not supported.
-        return False
+    """Migrate a config entry to the current schema version.
+
+    Home Assistant itself refuses the entries of a later major version.
+    """
     if entry.minor_version < 2:
         # Schema 1.2 dropped the configurable polling interval; the
         # stale option is removed so it never resurfaces in option
