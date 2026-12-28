@@ -1,5 +1,5 @@
-# Test dependencies. pytest-homeassistant is released with Home Assistant and
-# only exists from 2026.11 on, after the minimum version of hacs.json.
-pytest-homeassistant==2026.11.3
+# Test dependencies. The latest pytest-homeassistant brings the latest stable
+# Home Assistant; the validation workflow also tests the minimum version.
+pytest-homeassistant
 pytest-cov==7.1.0
 mypy==2.5.0
