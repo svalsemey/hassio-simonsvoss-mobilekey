@@ -41,7 +41,7 @@ integration!
   rule is tracked in `custom_components/simonsvoss_mobilekey/quality_scale.yaml`
   and must be kept up to date by pull requests.
 - All code, comments and user-facing strings are written in English; new UI
-  strings go through `strings.json` and the translation files.
+  strings go through `translations/en.json` and the other translation files.
 - Never commit credentials, tokens or unredacted diagnostics.
 
 ## Tests
