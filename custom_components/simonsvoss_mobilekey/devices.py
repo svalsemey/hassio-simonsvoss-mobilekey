@@ -73,10 +73,10 @@ def lock_device_info(
         model_id=None,
     )
     if lock.core is not None:
-        info["model"] = lock.core.order_code
-        info["sw_version"] = lock.core.firmware
+        info.model = lock.core.order_code
+        info.sw_version = lock.core.firmware
     if lock.network is not None:
-        info["serial_number"] = lock.network.chip_id
+        info.serial_number = lock.network.chip_id
     return info
 
 
@@ -134,7 +134,9 @@ def async_register_devices(entry: MobileKeyConfigEntry) -> None:
 
     def _register(info: DeviceInfo) -> str:
         """Create or update a device and return its registry ID."""
-        return registry.async_get_or_create(config_entry_id=entry.entry_id, **info).id
+        return registry.async_get_or_create_from_info(
+            config_entry_id=entry.entry_id, device_info=info
+        ).id
 
     system_device_id = _register(system_device_info(coordinator))
     bridge_device_ids = {
