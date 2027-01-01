@@ -180,6 +180,18 @@ async def test_devices(
         assert device == snapshot(name=device.name)
 
 
+@pytest.mark.usefixtures("init_integration")
+async def test_devices_without_deprecated_use(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Test that the devices are described the way Home Assistant expects."""
+    assert not [
+        record.message
+        for record in caplog.get_records("setup")
+        if "Detected that custom integration" in record.message
+    ]
+
+
 async def test_lock_without_components(
     hass: HomeAssistant,
     cloud: FakeCloud,
